@@ -30,6 +30,18 @@ test("homepage has no remote stock image and preserves real product and contact 
   assert.match(html, /href="\/projects\.html"/);
 });
 
+test("DKEDU appears as a linked landing tile and an illustrated portfolio project", () => {
+  const homepage = read("index.html");
+  const projects = read("projects-data.js");
+  const screenshot = path.join(root, "assets", "dkedu-platform-preview.jpg");
+  assert.match(homepage, /class="dkedu-float-tile" href="https:\/\/dkedu-platform\.pages\.dev\//);
+  assert.match(homepage, /src="\/assets\/dkedu-platform-preview\.jpg"/);
+  assert.match(projects, /title: "DKEDU learning platform"/);
+  assert.match(projects, /url: "https:\/\/dkedu-platform\.pages\.dev\/"/);
+  assert.match(projects, /teacher discovery/);
+  assert.ok(fs.statSync(screenshot).size < 200_000, "the project screenshot should be optimized for the public page");
+});
+
 test("homepage styling stays within deep brown, chrome, black, white and state indicators", () => {
   const css = read("site-experience.css");
   assert.match(css, /--dk-brown:#21150f/);
